@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Castaway theme: weathered wood panels, warm brass edges, parchment text. */
+  --panel-bg: linear-gradient(160deg, rgba(58, 44, 30, 0.92), rgba(28, 21, 15, 0.92));
+  --panel-border: rgba(214, 178, 122, 0.35);
+  --panel-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --panel-inner-light: inset 0 1px 0 rgba(255, 240, 214, 0.14);
+
+  --ink: #f5ead7;
+  --ink-dim: rgba(245, 234, 215, 0.62);
+  --ink-faint: rgba(245, 234, 215, 0.38);
+
+  --brass: #d6a85a;
+  --accent: #e0a852;
+  --accent-strong: #f5c274;
+
+  --health: #d64545;
+  --health-glow: #ff7a6b;
+  --thirst: #3f9ad6;
+  --thirst-glow: #7fd0ff;
+  --hunger: #d69a3f;
+  --hunger-glow: #f5c274;
+
+  --radius-panel: 12px;
+  --radius-slot: 10px;
+
+  --font-ui: 'Trebuchet MS', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #12100e;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

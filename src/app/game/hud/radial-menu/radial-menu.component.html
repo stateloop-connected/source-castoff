@@ -1,0 +1,54 @@
+@if (engine.menuOpen()) {
+  <div class="backdrop" (click)="cancel()"></div>
+  <div class="radial-menu">
+    @let topLeft = bySlot('top-left');
+    @if (topLeft) {
+      <button type="button" class="bubble slot-top-left" (click)="select(topLeft)">
+        <span class="icon">{{ topLeft.icon }}</span>
+        <span class="label">{{ topLeft.label }}</span>
+        @if (topLeft.cost) {
+          <span class="cost">{{ topLeft.cost }}</span>
+        }
+        <span class="key">1</span>
+      </button>
+    }
+
+    @let topRight = bySlot('top-right');
+    @if (topRight) {
+      <button type="button" class="bubble slot-top-right" (click)="select(topRight)">
+        <span class="icon">{{ topRight.icon }}</span>
+        <span class="label">{{ topRight.label }}</span>
+        @if (topRight.cost) {
+          <span class="cost">{{ topRight.cost }}</span>
+        }
+        <span class="key">2</span>
+      </button>
+    }
+
+    @let left = bySlot('left');
+    @if (left) {
+      <button type="button" class="bubble slot-left" (click)="select(left)">
+        <span class="icon">{{ left.icon }}</span>
+        <span class="label">{{ left.label }}</span>
+        @if (left.cost) {
+          <span class="cost">{{ left.cost }}</span>
+        }
+        <span class="key">3</span>
+      </button>
+    }
+
+    @let right = bySlot('right');
+    @if (right) {
+      <button type="button" class="bubble slot-right" (click)="select(right)">
+        <span class="icon">{{ right.icon }}</span>
+        <span class="label">{{ right.label }}</span>
+        @if (right.cost) {
+          <span class="cost">{{ right.cost }}</span>
+        }
+        <span class="key">4</span>
+      </button>
+    }
+
+    <button type="button" class="bubble slot-cancel" (click)="cancel()">✕</button>
+  </div>
+}

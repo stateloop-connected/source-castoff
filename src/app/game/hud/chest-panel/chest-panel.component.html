@@ -1,0 +1,47 @@
+@if (engine.openChest(); as chest) {
+  <div class="chest-panel">
+    <div class="header">
+      <span>Chest</span>
+      <button type="button" class="close" (click)="close()">✕</button>
+    </div>
+
+    <div class="columns">
+      <span></span>
+      <span class="label">Chest</span>
+      <span></span>
+      <span class="label">You</span>
+    </div>
+
+    <div class="row">
+      <span class="badge wood"></span>
+      <span class="count">{{ chest.storage?.wood ?? 0 }}</span>
+      <div class="actions">
+        <button type="button" (click)="take('wood')" [disabled]="(chest.storage?.wood ?? 0) === 0">←</button>
+        <button type="button" (click)="store('wood')" [disabled]="engine.inventory().wood === 0">→</button>
+      </div>
+      <span class="count">{{ engine.inventory().wood }}</span>
+    </div>
+
+    <div class="row">
+      <span class="badge stone"></span>
+      <span class="count">{{ chest.storage?.stone ?? 0 }}</span>
+      <div class="actions">
+        <button type="button" (click)="take('stone')" [disabled]="(chest.storage?.stone ?? 0) === 0">←</button>
+        <button type="button" (click)="store('stone')" [disabled]="engine.inventory().stone === 0">→</button>
+      </div>
+      <span class="count">{{ engine.inventory().stone }}</span>
+    </div>
+
+    <div class="row">
+      <span class="badge food"></span>
+      <span class="count">{{ chest.storage?.food ?? 0 }}</span>
+      <div class="actions">
+        <button type="button" (click)="take('food')" [disabled]="(chest.storage?.food ?? 0) === 0">←</button>
+        <button type="button" (click)="store('food')" [disabled]="engine.inventory().food === 0">→</button>
+      </div>
+      <span class="count">{{ engine.inventory().food }}</span>
+    </div>
+
+    <div class="hint">Esc to close · moves 5 at a time</div>
+  </div>
+}

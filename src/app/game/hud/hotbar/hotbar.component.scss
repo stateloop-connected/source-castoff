@@ -1,0 +1,135 @@
+:host {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hotbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: var(--radius-panel);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow), var(--panel-inner-light);
+  pointer-events: auto;
+}
+
+.divider {
+  width: 1px;
+  height: 34px;
+  margin: 0 2px;
+  background: linear-gradient(180deg, transparent, rgba(214, 178, 122, 0.4), transparent);
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-slot);
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font: inherit;
+  cursor: default;
+  padding: 0;
+  transition: border-color 0.15s, transform 0.12s, background 0.15s;
+}
+
+button.slot {
+  cursor: pointer;
+}
+
+button.slot:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+button.slot.actionable {
+  border-color: rgba(224, 168, 82, 0.6);
+}
+
+button.slot.actionable:hover {
+  transform: translateY(-2px);
+  background: rgba(224, 168, 82, 0.16);
+}
+
+/* The auto-equipped tool gets a brass ring + lift so the active weapon is unmistakable at a glance. */
+.slot.tool.equipped {
+  border-color: var(--accent-strong);
+  background: rgba(224, 168, 82, 0.18);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(245, 194, 116, 0.35),
+    0 4px 12px rgba(224, 168, 82, 0.3);
+}
+
+.slot.raft {
+  border-color: rgba(63, 154, 214, 0.5);
+}
+
+.badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.badge.wood {
+  background: radial-gradient(circle at 35% 30%, #d9b57e, #a97a45 55%, #6b4a2b 100%);
+}
+
+.badge.stone {
+  background: radial-gradient(circle at 35% 30%, #dcdcd6, #9a9a94 55%, #6b6b65 100%);
+}
+
+.badge.food {
+  background: radial-gradient(circle at 35% 30%, #e8859c, #b8375a 55%, #7a2340 100%);
+}
+
+.badge.raft {
+  background: radial-gradient(circle at 35% 30%, #8fd0dc, #3f9ab0 55%, #1f5a66 100%);
+}
+
+.badge.spear {
+  background: radial-gradient(circle at 35% 30%, #e8e6de, #a9a79c 55%, #6b6a60 100%);
+}
+
+.badge.axe {
+  background: radial-gradient(circle at 35% 30%, #d9b57e, #a97a45 55%, #6b4a2b 100%);
+}
+
+.badge.pickaxe {
+  background: radial-gradient(circle at 35% 30%, #c9c9c6, #8f8d84 55%, #5a5850 100%);
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-name {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+.slot.tool.equipped .tool-name {
+  color: var(--accent-strong);
+}

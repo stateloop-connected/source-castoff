@@ -1,0 +1,23 @@
+<div class="stats-panel">
+  <div class="stat" [class.critical]="percent(engine.health(), engine.maxHealth()) < 25">
+    <span class="badge health"></span>
+    <div class="track">
+      <div class="fill health" [style.width.%]="percent(engine.health(), engine.maxHealth())"></div>
+    </div>
+    <span class="value">{{ round(engine.health()) }}</span>
+  </div>
+  <div class="stat" [class.critical]="percent(engine.thirst(), engine.maxThirst()) < 25">
+    <span class="badge thirst"></span>
+    <div class="track">
+      <div class="fill thirst" [style.width.%]="percent(engine.thirst(), engine.maxThirst())"></div>
+    </div>
+    <span class="value">{{ round(engine.thirst()) }}</span>
+  </div>
+  <div class="stat" [class.critical]="percent(engine.hunger(), engine.maxHunger()) < 25">
+    <span class="badge hunger"></span>
+    <div class="track">
+      <div class="fill hunger" [style.width.%]="percent(engine.hunger(), engine.maxHunger())"></div>
+    </div>
+    <span class="value">{{ round(engine.hunger()) }}</span>
+  </div>
+</div>

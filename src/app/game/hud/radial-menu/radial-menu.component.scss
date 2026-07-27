@@ -1,0 +1,146 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Dim + desaturate the world behind the wheel so the choices pop as a modal moment. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(10, 8, 6, 0.35) 0%, rgba(10, 8, 6, 0.72) 70%);
+  pointer-events: auto;
+  animation: fade 0.12s ease-out;
+}
+
+.radial-menu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+}
+
+.bubble {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 82px;
+  height: 82px;
+  margin: -41px;
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow), var(--panel-inner-light);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, border-color 0.12s, box-shadow 0.12s;
+  animation: pop 0.14s ease-out backwards;
+}
+
+.bubble:hover {
+  transform: scale(1.09);
+  border-color: var(--accent-strong);
+  box-shadow:
+    var(--panel-inner-light),
+    0 0 0 1px rgba(245, 194, 116, 0.4),
+    0 6px 20px rgba(224, 168, 82, 0.35);
+}
+
+.slot-top-left {
+  top: -78px;
+  left: -78px;
+  animation-delay: 0.01s;
+}
+
+.slot-top-right {
+  top: -78px;
+  left: 78px;
+  animation-delay: 0.03s;
+}
+
+.slot-left {
+  top: 10px;
+  left: -104px;
+  animation-delay: 0.05s;
+}
+
+.slot-right {
+  top: 10px;
+  left: 104px;
+  animation-delay: 0.07s;
+}
+
+.slot-cancel {
+  top: 96px;
+  left: 0;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  font-size: 15px;
+  background: linear-gradient(160deg, rgba(88, 38, 34, 0.92), rgba(46, 20, 18, 0.92));
+  border-color: rgba(214, 122, 110, 0.35);
+  animation-delay: 0.09s;
+}
+
+.slot-cancel:hover {
+  border-color: #e08070;
+  box-shadow:
+    var(--panel-inner-light),
+    0 0 0 1px rgba(224, 128, 112, 0.4),
+    0 6px 20px rgba(200, 70, 60, 0.35);
+}
+
+.icon {
+  font-size: 19px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cost {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.key {
+  position: absolute;
+  bottom: 7px;
+  right: 11px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

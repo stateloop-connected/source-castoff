@@ -1,0 +1,50 @@
+<div class="hotbar">
+  <div class="slot">
+    <span class="badge wood"></span>
+    <span class="count">{{ engine.inventory().wood }}</span>
+  </div>
+  <div class="slot">
+    <span class="badge stone"></span>
+    <span class="count">{{ engine.inventory().stone }}</span>
+  </div>
+  <button
+    type="button"
+    class="slot"
+    [class.actionable]="engine.inventory().food > 0"
+    (click)="eat()"
+    [disabled]="engine.inventory().food === 0"
+    title="Eat berries (+25 hunger)"
+  >
+    <span class="badge food"></span>
+    <span class="count">{{ engine.inventory().food }}</span>
+  </button>
+
+  @if (hasTools()) {
+    <span class="divider"></span>
+  }
+
+  @if (engine.inventory().pickaxe > 0) {
+    <div class="slot tool" [class.equipped]="engine.equippedWeapon() === 'pickaxe'">
+      <span class="badge pickaxe"></span>
+      <span class="tool-name">Pick</span>
+    </div>
+  }
+  @if (engine.inventory().axe > 0) {
+    <div class="slot tool" [class.equipped]="engine.equippedWeapon() === 'axe'">
+      <span class="badge axe"></span>
+      <span class="tool-name">Axe</span>
+    </div>
+  }
+  @if (engine.inventory().spear > 0) {
+    <div class="slot tool" [class.equipped]="engine.equippedWeapon() === 'spear'">
+      <span class="badge spear"></span>
+      <span class="tool-name">Spear</span>
+    </div>
+  }
+  @if (engine.inventory().raft > 0) {
+    <div class="slot tool raft">
+      <span class="badge raft"></span>
+      <span class="tool-name">Raft</span>
+    </div>
+  }
+</div>

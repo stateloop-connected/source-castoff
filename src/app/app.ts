@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { GameCanvasComponent } from './game/game-canvas/game-canvas.component';
+import { HudOverlayComponent } from './game/hud/hud-overlay/hud-overlay.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [GameCanvasComponent, HudOverlayComponent],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = signal('castoff');
-}
+export class App {}

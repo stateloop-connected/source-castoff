@@ -1,0 +1,36 @@
+<app-stats-bar></app-stats-bar>
+<app-minimap></app-minimap>
+<app-hotbar></app-hotbar>
+<app-radial-menu></app-radial-menu>
+<app-chest-panel></app-chest-panel>
+
+<div class="status-strip">
+  <div class="day-night" [class.night]="engine.isNight()">
+    <span class="orb"></span>
+    {{ engine.isNight() ? 'Night' : 'Day' }}
+  </div>
+  <div class="controls-hint">
+    <kbd>WASD</kbd> move <kbd>E</kbd> interact <kbd>Space</kbd> attack
+  </div>
+</div>
+
+@if (engine.canInteract() && !engine.menuOpen() && !engine.openChest()) {
+  <div class="prompt">
+    <kbd>E</kbd>
+    <span>Interact</span>
+  </div>
+}
+
+@if (engine.toast()) {
+  <div class="toast">{{ engine.toast() }}</div>
+}
+
+@if (engine.gameOver()) {
+  <div class="game-over">
+    <div class="go-card">
+      <h1>You Perished</h1>
+      <p>The island got the better of you.</p>
+      <button type="button" (click)="restart()">Wash Ashore Again</button>
+    </div>
+  </div>
+}

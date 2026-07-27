@@ -131,7 +131,10 @@ export class GameEngineService {
     this.player.thirst = saved.player.thirst;
     this.player.hunger = saved.player.hunger;
     this.player.onRaft = saved.player.onRaft;
-    this.player.inventory = { ...saved.player.inventory };
+    // Merge over the defaults rather than replacing: saves written before a new
+    // inventory field existed would otherwise restore it as undefined, and
+    // `undefined + 1` silently yields NaN on the first craft.
+    this.player.inventory = { ...this.player.inventory, ...saved.player.inventory };
 
     for (const id of saved.removedNodeIds) {
       const node = this.world.nodes.find((n) => n.id === id);
